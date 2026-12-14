@@ -1,13 +1,13 @@
 # Quyết định bàn giao · Day 27 · G03T026
 
-> Trạng thái 14/12: các quyết định seq01–seq05 đã được P1 chốt. `qc6.csv`: 8 Release, 7 Rework, 0 Hold. Nhật ký đủ 30/30 lượt. Seq01–04: 8/8 cờ đúng; hold-out seq05: 3/3 (theo `checked/correct`).
+> Trạng thái 14/12: nghiệm thu theo `check_report.md` (`024bd7e`). `qc6.csv`: 8 Release, 7 Rework, 0 Hold; 11 cờ đúng, 0 sai. Precision seq01–04 **8/8**, hold-out seq05 **3/3** (hai tập tính riêng). Quỹ mở ảnh 30/30. P1 xác nhận hai cờ t3/t8 đếm một lần tại cam05: cam05 Release phần calib/sync, nhãn t3/t8 vẫn Rework cấp track.
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
 | --- | --- | --- | --- | --- |
 | 01 | cam03 từ frame 8 | Rework (SNS) | góc 1.10° ở f8–19 (ngưỡng 0.5°); xe đỗ 1.4 → 18.7 px, xe chạy 2.9 → 20.5 px; P1 quan sát f5 t2 khớp, f17 t2 (đỗ) và t9 (chạy) cùng lệch trái | Kiểm và chỉnh lại calibration cam03 từ f8, chạy lại calib_step. Không sửa cuboid 3D |
 | 01 | track 3, f10–19 (cam01) | Rework (LBL) | chiều dài lệch +25% so 3 frame đầu (cổng 10%); f9 khung vừa thân xe, f15 khung dài hơn ~10–15%; đối chứng t1 f9 khớp | Chỉ sửa t3 f10–19; calib cam01 không lỗi. +25% là mức bất thường phát hiện được, không phải yêu cầu tăng chiều dài khi sửa |
 | 01 | cam05 | Release | góc max 0.21°; chạy−đỗ max 2.4 px (ngưỡng 5.5) | — |
-| 02 | cam01, cam03, cam05 | Release (theo số đo, P1 chốt) | 0 cờ; góc max 0.18 / 0.21 / 0.24° (ngưỡng 0.5°); chạy−đỗ max 2.3 / 4.5 / 4.3 px (ngưỡng 5.5) | Chưa mở ảnh; mở lại nếu có cờ hoặc ảnh cho thấy lệch |
+| 02 | cam01, cam03, cam05 | Release (theo số đo, P1 chốt) | 0 cờ; góc max 0.18 / 0.21 / 0.24° (ngưỡng 0.5°); chạy−đỗ max 2.3 / 4.5 / 4.3 px (ngưỡng 5.5); 3 lượt f1 (cam03 t7, t2; cam05 t1) khung khớp | cam01 chưa mở ảnh; mở lại nếu có cờ hoặc ảnh cho thấy lệch |
 | 03 | cam05, f0–19 | Rework (SNS) | chạy−đỗ 9.7 px ở f0–9 (ngưỡng 5.5); xe đỗ 1.9 px, xe chạy 12.5 px; P3: t7 f2 tụt sau xe, t3 đỗ khớp, t8 f12 và t7 f18 còn tụt | Đồng bộ lại timestamp cam05 f0–19, chạy lại moving_only. Không sửa cuboid 3D vì lỗi này |
 | 03 | track 2, f6–9 | Rework (LBL) | hướng nhảy 180° (ngưỡng 90°); P3: f7 mũi box quay ngược so với f5, về lại ở f10 | Sửa yaw t2 f6–9, chạy lại yaw_flip |
 | 03 | track 4, track 6, f11–12 | Rework (LBL) | tốc độ bước 84 m/s (ngưỡng 30); P3: ở f12 t4 và t6 đổi xe cho nhau | Gán lại ID t4/t6, kiểm các frame sau, chạy lại implied_speed |
