@@ -19,3 +19,11 @@ stt,seq,frame,cam,track_id,rule,loai,may_cvat,can_nhin,neu_co_loi_se_thay
 18,sequence_04,4,cam01,90,no_support,co,P4,"t90 frame đầu xuất hiện, 0 điểm LiDAR",box không ôm vật thể nào (ghost)
 19,sequence_04,8,cam05,90,no_support,co,P4,t90 giữa đoạn 4–11 ở camera thứ hai,box trống
 20,sequence_03,18,cam05,7,moving_only,ngoai_doan_co,P3,"xe chạy t7 f18: cam05 5.9 px, cam01/cam03 0–4 px","box hơi tụt sau xe (lệch nhỏ, xe ở 39 m) → sync tới cuối; khớp → lỗi kết thúc trước f18"
+21,sequence_05,11,cam01,2,calib_step,doi_chung,P1,xe đỗ t2 trước frame lệch 12 (không bị che),box khớp thân xe (đối chứng)
+22,sequence_05,15,cam01,2,calib_step,co,P1,xe đỗ t2 sau frame 12,box trượt ngang ~12 px (0.75°) so với khối xe
+23,sequence_05,15,cam01,7,calib_step,co,P1,xe chạy t7 cùng ảnh f15,"box trượt ~như xe đỗ t2 → calib, không phải sync"
+24,sequence_05,14,cam05,3,implied_speed,doi_chung,P1,t3 trước bước nhảy (xe đỗ),box t3 nằm trên xe đỗ
+25,sequence_05,15,cam03,3,implied_speed,co,P1,t3 sau bước nhảy 95 m/s,box t3 nhảy sang xe đang chạy (đổi ID với t8)
+26,sequence_05,15,cam05,8,implied_speed,co,P1,t8 sau bước nhảy 91 m/s,box t8 nhảy sang chỗ xe đỗ cũ của t3
+27,sequence_05,14,cam03,3,implied_speed,doi_chung,P1,tìm khung t3 ở cam03 trước bước nhảy,không có khung t3 (xe đỗ t3 nằm ngoài ảnh cam03)
+28,sequence_05,14,cam03,8,implied_speed,co,P1,t8 f14 so với t3 f15 cùng camera,cùng một chiếc xe được ôm bởi t8 (f14) rồi t3 (f15) → đổi ID
