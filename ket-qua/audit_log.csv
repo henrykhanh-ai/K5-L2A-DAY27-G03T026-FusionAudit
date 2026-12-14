@@ -1,0 +1,20 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,2,7,cam05,P3,"moving_only: xe chạy t7 (11.5 m/s) residual 14 px, nghi sync","box t7 tụt sau thân xe (xe chạy lệch)"
+sequence_03,2,3,cam05,P3,"moving_only: đối chứng xe đỗ t3 cùng ảnh với dòng t7","box t3 khớp thân xe, chỉ lệch nhẹ sang trái → xe đỗ khớp nên là sync, không phải calib"
+sequence_03,12,8,cam05,P3,"moving_only: t8 sau đoạn cờ 0–9, residual 74 px, kiểm sync còn sau f9","box t8 vẽ lệch lên trên so với thân xe gần nửa xe, tức xe tụt lại sau box → sync còn sau f9"
+sequence_03,5,2,cam01,P3,"yaw_flip: đối chứng t2 trước frame lật 6","mũi box t2 ngược hướng t4, t6 nhưng xe đỗ cùng dãy vốn không cùng hướng (t1,t3 vs t5); yaw t2 = 180° ổn định f0–5 → đây là hướng gốc, chưa bị lật"
+sequence_03,7,2,cam01,P3,"yaw_flip: t2 trong đoạn 6–9, nghi mũi box ngược 180°","mũi box t2 quay 180° so với f5 (yaw 180°→0°) rồi về lại ở f10; xe đỗ không tự quay → lỗi yaw lật đoạn f6–9"
+sequence_03,11,4,cam01,P3,"implied_speed: đối chứng t4 trước bước nhảy 84 m/s","box t4 nằm trên xe A"
+sequence_03,12,4,cam01,P3,"implied_speed: t4 sau bước nhảy 84 m/s, nghi ID nhảy sang xe khác","t4 nhảy từ xe A sang xe B (đổi ID)"
+sequence_03,12,6,cam01,P3,"implied_speed: t6 cùng ảnh f12, nghi đổi ID với t4","t6 nhảy sang xe A, đổi ID với t4"
+sequence_03,18,7,cam05,P3,"moving_only: t7 f18 xe ở 39 m, cam05 5.9 px, chốt mốc kết thúc lỗi sync","box t7 f18 tụt (xe tụt sau box); kiểm lại thấy tụt tới f19 → sync kéo dài tới cuối, không kết thúc ở f9"
+sequence_01,5,4,cam03,P1,calib_step doi chung (task CVAT 70),KHONG HOP LE: task 70 tao tren CVAT 2.83 thieu calibration nen khong co khung chieu; xem lai tren task 71
+sequence_01,5,2,cam03,P1,calib_step doi chung truoc frame 8 (task 71),khung khop than xe
+sequence_01,17,2,cam03,P1,calib_step xe do sau frame 8 (task 71),khung lech sang trai ~5-10 px man hinh -> xac nhan lech calib
+sequence_01,17,9,cam03,P1,calib_step xe chay cung anh (task 71),khung lech trai giong xe do t2 -> calib khong phai sync
+sequence_01,9,1,cam01,P1,doi chung cam01 (task 71),khung vua than xe -> cam01 khong lech
+sequence_01,9,3,cam01,P1,size_drift doi chung truoc doan co (task 71),khung vua than xe
+sequence_01,15,3,cam01,P1,size_drift trong doan co f10-19 (task 71),khung dai hon khoi xe ~10-15% -> xac nhan size drift
+sequence_04,0,5,cam01,P4,size_plausible: t5 l=9.50 m nghi box dai gap doi than xe,"co xe Car that bi che mot phan; cuboid dai 9.50 m nhung cum diem LiDAR chi dai 4.77 m; 20 frame LiDAR khoang trong dau 2.31-2.41 m, duoi 2.32-2.42 m -> co dung, nghi loi chieu dai nhan"
+sequence_04,4,90,cam01,P4,no_support: t90 frame dau xuat hien 0 diem LiDAR nghi box ma,"cuboid nam tren mat duong trong, khong thay vat the tuong ung -> co dung"
+sequence_04,8,90,cam05,P4,no_support: t90 giua doan 4-11 o camera thu hai kiem chung,"khong thay vat the; LiDAR 0 diem trong 8 frame lien tiep -> nghi nhan ma, cung mot co voi dong f4 cam01"
