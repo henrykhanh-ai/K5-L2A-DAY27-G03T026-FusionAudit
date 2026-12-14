@@ -1,0 +1,13 @@
+seq,cam,n_parked,parked_px,n_moving,moving_px,moving_minus_parked_px,max_deg,max_gap_px,signature,frame_from,frame_to,parked_px_in_span,moving_px_in_span,parked_px_before_span,moving_px_before_span
+sequence_01,cam01,120,2.4,69,2.0,-0.4,0.2,2.2,khong,,,,,,
+sequence_01,cam03,80,15.8,69,13.3,-2.6,1.16,3.8,calib,8,19,18.7,20.5,1.4,2.9
+sequence_01,cam05,100,2.4,60,2.2,-0.3,0.21,2.4,khong,,,,,,
+sequence_02,cam01,100,1.7,70,2.3,0.6,0.18,2.3,khong,,,,,,
+sequence_02,cam03,60,1.6,71,3.1,1.5,0.21,4.5,khong,,,,,,
+sequence_02,cam05,80,2.1,60,2.5,0.4,0.24,4.3,khong,,,,,,
+sequence_03,cam01,120,2.2,69,1.7,-0.5,0.15,1.5,khong,,,,,,
+sequence_03,cam03,80,2.1,69,2.2,0.2,0.15,2.2,khong,,,,,,
+sequence_03,cam05,100,2.1,61,9.6,7.5,0.38,13.8,sync,0,9,1.9,12.5,,
+sequence_04,cam01,120,2.6,76,2.1,-0.5,0.24,4.0,khong,,,,,,
+sequence_04,cam03,60,1.8,76,2.9,1.1,0.18,3.2,khong,,,,,,
+sequence_04,cam05,80,3.1,63,2.3,-0.8,0.25,2.9,khong,,,,,,

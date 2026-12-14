@@ -8,6 +8,8 @@ yaw_jump_deg: 120       # heading jump between frames -> yaw_flip
 v_max_car_ms: 50        # implied speed above this -> ID switch / bad box
 no_support_frames: 3
 min_points: 10
+point_drop_ratio: 0.5    # branch B: points in box < ratio x track median -> point_drop
+ground_gap_m: 0.3       # branch B: |box bottom - local ground| above this -> ground_gap
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, point_drop, ground_gap]

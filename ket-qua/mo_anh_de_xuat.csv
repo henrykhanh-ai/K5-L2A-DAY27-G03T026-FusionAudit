@@ -1,0 +1,21 @@
+stt,seq,frame,cam,track_id,rule,loai,may_cvat,can_nhin,neu_co_loi_se_thay
+1,sequence_01,5,cam03,4,calib_step,doi_chung,P1,xe đỗ t4 trước frame lệch 8,box khớp thân xe (đối chứng)
+2,sequence_01,10,cam03,4,calib_step,co,P1,xe đỗ t4 sau frame 8,box dời ~19 px (1.1°) so thân xe
+3,sequence_01,10,cam03,7,calib_step,co,P1,xe chạy t7 (13 m/s) cùng ảnh,"box dời ~như xe đỗ → calib, không phải sync"
+4,sequence_01,9,cam01,3,size_drift,doi_chung,P1,t3 trước đoạn cờ 10–19,box vừa thân xe (đối chứng)
+5,sequence_01,15,cam01,3,size_drift,co,P1,t3 trong đoạn cờ,box dài hơn thân xe ~25%
+6,sequence_02,1,cam03,7,seq_sach,kiem_seq_sach,P2,"xe chạy t7 (13 m/s), residual 8.1 px cao nhất seq02 ở f1 cam03",box khớp → ngưỡng không lỏng
+7,sequence_02,1,cam03,2,seq_sach,kiem_seq_sach,P2,xe đỗ t2 cùng ảnh,box khớp
+8,sequence_02,1,cam05,1,seq_sach,kiem_seq_sach,P2,"xe đỗ t1, góc lệch 0.24° cao nhất cam05",box khớp
+9,sequence_03,2,cam05,7,moving_only,co,P3,"xe chạy t7 (11.5 m/s), residual 14 px",box tụt sau thân xe theo hướng chạy
+10,sequence_03,2,cam05,3,moving_only,doi_chung,P3,xe đỗ t3 cùng ảnh,"box khớp → sync, không phải calib"
+11,sequence_03,12,cam05,8,moving_only,ngoai_doan_co,P3,"xe chạy t8 sau đoạn cờ 0–9, residual 74 px, tâm box x≈141 px (còn trong ảnh)",box tụt sau thân xe → lỗi sync còn sau f9
+12,sequence_03,5,cam01,2,yaw_flip,doi_chung,P3,t2 trước frame lật 6,mũi box đúng hướng xe
+13,sequence_03,7,cam01,2,yaw_flip,co,P3,t2 trong đoạn 6–9,mũi box ngược 180°
+14,sequence_03,11,cam01,4,implied_speed,doi_chung,P3,t4 trước bước nhảy,ID 4 nằm trên xe A
+15,sequence_03,12,cam01,4,implied_speed,co,P3,t4 sau bước nhảy 84 m/s,ID 4 nhảy sang xe B
+16,sequence_03,12,cam01,6,implied_speed,co,P3,t6 cùng ảnh,ID 6 nhảy sang xe A (đổi ID)
+17,sequence_04,0,cam01,5,size_plausible,co,P4,t5 l=9.50 m,box dài gấp đôi thân xe
+18,sequence_04,4,cam01,90,no_support,co,P4,"t90 frame đầu xuất hiện, 0 điểm LiDAR",box không ôm vật thể nào (ghost)
+19,sequence_04,8,cam05,90,no_support,co,P4,t90 giữa đoạn 4–11 ở camera thứ hai,box trống
+20,sequence_03,18,cam05,7,moving_only,ngoai_doan_co,P3,"xe chạy t7 f18: cam05 5.9 px, cam01/cam03 0–4 px","box hơi tụt sau xe (lệch nhỏ, xe ở 39 m) → sync tới cuối; khớp → lỗi kết thúc trước f18"

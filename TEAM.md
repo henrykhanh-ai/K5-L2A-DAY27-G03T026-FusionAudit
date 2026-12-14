@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): G03T026
+- Lớp / Level: K5-L2A
+- Nhánh thực hiện: B
+- Repo nhóm: `K5-L2A-DAY27-G03T026-FusionAudit`
 
 ## Thành viên
 
@@ -13,14 +13,16 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   1 | Nguyễn Duy Khánh | 2A202603055 | 26ai.khanhnd5@vinuni.edu.vn | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố), chủ repo |
+|   2 | Nguyễn Việt Quân | 2A202603035 | quannguyenviet99@gmail.com | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+|   3 | Nguyễn Thị Thúy An | 2A202603094 | nguyenthithuyan091005@gmail.com | P3 | Trưởng nhật ký (kiêm Điều phối): ghi `audit_log.csv`, giữ quỹ 30 lượt, giữ giờ, làm 5 slide |
+|   4 | Lê Ngọc Bích Loan | 2A202603070 | lengocbichloan5@gmail.com | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+Nhóm 4 người, không có P5; P3 kiêm Điều phối.
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+
+Phân máy CVAT: P1 `sequence_01` + `sequence_05` (hold-out) · P2 `sequence_02` · P3 `sequence_03` · P4 `sequence_04`.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 

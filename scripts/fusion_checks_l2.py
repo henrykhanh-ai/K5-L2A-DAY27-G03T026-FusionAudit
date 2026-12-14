@@ -22,9 +22,10 @@ from day27_geometry import points_in_box, project_box, read_pcd_xyz, velo_to_cam
 DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
-    "min_points": 10, "match_gate_px": 120,
+    "min_points": 10, "match_gate_px": 120, "point_drop_ratio": 0.5, "ground_gap_m": 0.3,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
-    "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
+    "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support",
+                 "point_drop", "ground_gap"],
 }
 RULES = {}
 
@@ -185,22 +186,115 @@ def implied_speed(ctx):
     return out
 
 
+def frame_cloud(ctx, frame):
+    """LiDAR cloud of one frame, read once per run and shared by every rule."""
+    clouds = ctx.setdefault("clouds", {})
+    if frame not in clouds:
+        clouds[frame] = read_pcd_xyz(ctx["dir"] / f"lidar/{frame:06d}.pcd")
+    return clouds[frame]
+
+
+def box_point_counts(ctx):
+    """Cache {(track_id, frame): LiDAR points inside the cuboid, road points ignored}."""
+    counts = ctx.setdefault("box_points", {})
+    for tid, rows in ctx["tracks"].items():
+        for row in rows:
+            if (tid, row["frame"]) not in counts:
+                cloud = frame_cloud(ctx, row["frame"])
+                above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]  # ignore road points
+                counts[(tid, row["frame"])] = points_in_box(above_floor, row)
+    return counts
+
+
+def no_support_frames(ctx, tid):
+    """Frames of track `tid` that no_support reports (< min_points for >= no_support_frames in a row)."""
+    th, counts = ctx["th"], box_point_counts(ctx)
+    low = [r["frame"] for r in ctx["tracks"][tid] if counts[(tid, r["frame"])] < th["min_points"]]
+    return {f for start, end in runs(low, th["no_support_frames"]) for f in range(start, end + 1)}
+
+
 @rule("no_support")
 def no_support(ctx):
     """Cuboid with almost no LiDAR points inside for several consecutive frames."""
     th, out = ctx["th"], []
-    clouds = {}
-    for tid, rows in ctx["tracks"].items():
-        bad = []
-        for row in rows:
-            if row["frame"] not in clouds:
-                clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
-            cloud = clouds[row["frame"]]
-            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]  # ignore road points
-            if points_in_box(above_floor, row) < th["min_points"]:
-                bad.append(row["frame"])
-        for start, end in runs(bad, th["no_support_frames"]):
+    for tid in ctx["tracks"]:
+        for start, end in runs(no_support_frames(ctx, tid)):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+@rule("point_drop")
+def point_drop(ctx):
+    """Branch B: points inside a box fall below point_drop_ratio x the track's own median (box slid off the car).
+
+    Frames already reported by no_support (when that rule is on) are left out, so one fault gives one flag.
+    """
+    th, out, counts = ctx["th"], [], box_point_counts(ctx)
+    for tid, rows in ctx["tracks"].items():
+        per_frame = {r["frame"]: counts[(tid, r["frame"])] for r in rows}
+        med = float(np.median(list(per_frame.values())))
+        if med <= 0:  # never supported: nothing to compare against (no_support's job)
+            continue
+        covered = no_support_frames(ctx, tid) if "no_support" in th["rules_on"] else set()
+        bad = [f for f, n in per_frame.items() if n < th["point_drop_ratio"] * med and f not in covered]
+        for start, end in runs(bad):
+            worst = min(per_frame[f] for f in range(start, end + 1))
+            out.append(flag(ctx, "support", "point_drop", f"{worst} pts vs median {med:.0f} ({worst / med:.0%})",
+                            "", tid, start, end))
+    return out
+
+
+def local_ground_z(ctx, row, sectors=8, min_sectors=4):
+    """Ground height under a box centre: plane fitted to the low points of each angular sector of a ring
+    around the box, after removing points under the footprint of the other boxes in the same frame.
+    Returns None when fewer than `min_sectors` sectors have ground samples (too occluded to judge)."""
+    cloud = frame_cloud(ctx, row["frame"])
+    rel = cloud[:, :2] - [row["x"], row["y"]]
+    reach = max(row["l"], row["w"]) / 2
+    dist = np.hypot(rel[:, 0], rel[:, 1])
+    keep = (dist > reach + 0.5) & (dist < reach + 4.0)
+    for other in ctx["frames_index"][row["frame"]]:
+        if other is row:
+            continue
+        cos, sin = math.cos(other["yaw"]), math.sin(other["yaw"])
+        dx, dy = cloud[:, 0] - other["x"], cloud[:, 1] - other["y"]
+        inside = (np.abs(dx * cos + dy * sin) <= other["l"] / 2 + 0.3) & (np.abs(-dx * sin + dy * cos) <= other["w"] / 2 + 0.3)
+        keep &= ~inside
+    pts, ang = cloud[keep], np.arctan2(rel[keep, 1], rel[keep, 0])
+    sector = ((ang + math.pi) / (2 * math.pi) * sectors).astype(int) % sectors
+    reps = []
+    for s in range(sectors):
+        part = pts[sector == s]
+        if len(part) >= 5:
+            low = part[part[:, 2] <= np.percentile(part[:, 2], 20)]
+            reps.append(np.median(low, axis=0))
+    if len(reps) < min_sectors:
+        return None
+    reps = np.array(reps)
+    design = np.c_[np.ones(len(reps)), reps[:, 0] - row["x"], reps[:, 1] - row["y"]]
+    coef = np.linalg.lstsq(design, reps[:, 2], rcond=None)[0]
+    return float(coef[0])
+
+
+@rule("ground_gap")
+def ground_gap(ctx):
+    """Branch B: cuboid bottom floating above / sunk below the local ground estimated from LiDAR around it."""
+    th, out = ctx["th"], []
+    index = {}
+    for rows in ctx["tracks"].values():
+        for row in rows:
+            index.setdefault(row["frame"], []).append(row)
+    ctx["frames_index"] = index
+    for tid, rows in ctx["tracks"].items():
+        gaps = {}
+        for row in rows:
+            ground = local_ground_z(ctx, row)
+            if ground is not None:
+                gaps[row["frame"]] = (row["z"] - row["h"] / 2) - ground
+        bad = [f for f, g in gaps.items() if abs(g) > th["ground_gap_m"]]
+        for start, end in runs(bad):
+            worst = max((gaps[f] for f in range(start, end + 1) if f in gaps), key=abs)
+            out.append(flag(ctx, "label", "ground_gap", f"bottom {worst:+.2f} m vs ground", "", tid, start, end))
     return out
 
 

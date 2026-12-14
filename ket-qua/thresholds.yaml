@@ -1,0 +1,16 @@
+# Day 27 · ngưỡng nhóm G03T026 (P1 Henry duyệt 2026-12-14). Mỗi dòng một lý do lấy từ track_health_0N.csv.
+# Số "theo frame" lấy từ cùng residual/labels mà scripts/fusion_checks_l2.py dùng.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: median_residual_px 40 track có residual: p50 2.55, p95 4.89, max 8.5 px (<9 px = 0.5°); theo frame chỉ seq01 cam03 vượt 0.5° liền 12 frame (8–19, 1.03–1.16°), 11 camera còn lại cao nhất 0.38° ở 1 frame lẻ → 3 frame lọc nhiễu lẻ, vẫn bắt bước nhảy
+moving_px: 5.5          # lý do: chênh trung vị chạy−đỗ theo frame (230 cặp cam×frame ngoài đoạn lỗi) cao nhất 4.48 px ở camera khác và 5.82 px ở 1 frame lẻ seq03 cam05 f11; đoạn seq03 cam05 f0–9 thấp nhất 6.28 px (track_health: seq03 t10 chạy 6.6 px, cao nhất nhóm chạy) → 5.5 ≈ giữa 4.48 và 6.28 (biên 1.0/0.8 px); frame 11 lẻ bị luật 3 frame bỏ qua
+moving_speed_ms: 3.0    # lý do: speed_ms 25 track đỗ 0.00–0.75, 16 track chạy 6.77–13.36; mọi ngưỡng trong 0.75–6.77 chia nhóm như nhau trên 4 sequence, chọn 3.0 (= 4× max đỗ) để xa nhiễu đỗ hơn mặc định 1.0 (chỉ cách 0.25)
+size_cv: 0.05           # lý do: size_cv 38/41 track = 0.000, seq03 t4 0.0208 và t6 0.021 (đổi ID), seq01 t3 0.1111 → cổng 2×0.05 = 10% so 3 frame đầu bắt t3 (lệch 25%), bỏ t6 (4.4%, đã có implied_speed bắt)
+yaw_jump_deg: 90        # lý do: max_yaw_jump_deg 40/41 track = 0.0°, chỉ seq03 t2 = 180.0°; mọi ngưỡng 1–179° cho cùng kết quả, chọn 90 (xe 10 Hz không quay 90° trong 0,1 s) để bắt cả lật nửa vòng do đảo l/w
+v_max_car_ms: 30        # lý do: tốc độ từng bước frame của 765 bước track thật max 14.07 m/s (track_health speed_ms max 13.36, seq01 t10); seq03 t4/t6 nhảy 84.4–84.5 m/s ở frame 12 → 30 ≈ 2,1× max thật, < 0,4× cú nhảy
+no_support_frames: 3    # lý do: seq04 t90 chỉ có frames=8 và median_residual_px trống (không khớp detection 2D); điểm trong box track thật min 336, t90 = 0 điểm liền frame 4–11 → 3 frame đủ lọc che khuất ngắn
+min_points: 10          # lý do: điểm trong box 40 track thật min 336/frame, ghost 0 → 10 nằm xa cả hai cụm
+point_drop_ratio: 0.5   # lý do (nhánh B): tỉ lệ điểm/trung vị track min 0.663 (seq02 t7), p1 0.869 → 0.5 dưới đuôi thấp
+ground_gap_m: 0.3       # lý do (nhánh B): |đáy box − mặt đất cục bộ (mặt phẳng khớp 8 cung quanh box)| 797 box-frame: p50 0.020, p95 0.064, max 0.107 m → 0.3 ≈ 2,8× max
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}   # lý do: l_mean p95 4.79, max track thường 4.9; seq04 t5 = 9.5 m nằm ngoài
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, point_drop, ground_gap]

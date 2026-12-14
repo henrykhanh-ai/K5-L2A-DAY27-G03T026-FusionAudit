@@ -12,6 +12,13 @@ from labkit.__main__ import check_submission  # noqa: E402
 from push_cvat_labels import build_tracks_payload  # noqa: E402
 
 
+def starter_team():
+    """TEAM.md mẫu chưa điền, lưu cố định ở tests/fixtures (TEAM.md ở gốc repo đã được nhóm điền)."""
+    text = (ROOT / "tests/fixtures/TEAM_mau.md").read_text(encoding="utf-8")
+    assert "|   1 | ...    |" in text, "fixture TEAM_mau.md phải là bản mẫu chưa điền"
+    return text
+
+
 def fill(root):
     out = root / "ket-qua"
     out.mkdir(parents=True, exist_ok=True)
@@ -64,7 +71,7 @@ def main():
         fill(root)
         # Real starter TEAM.md filled (keeping bottom ## Cá nhân section) must PASS
         real_team = (
-            (ROOT / "TEAM.md").read_text(encoding="utf-8")
+            starter_team()
             .replace("- Tên nhóm (mã nhóm):", "- Tên nhóm (mã nhóm): N01")
             .replace("- Lớp / Level:", "- Lớp / Level: L3")
             .replace("K5-<Level>-DAY27-<TenNhom>-FusionAudit", "K5-L3-DAY27-N01-FusionAudit")
@@ -78,6 +85,7 @@ def main():
         assert not [p for p in check_submission(out, "team", root=root) if "commit" not in p]
 
         # TEAM.md leaving '...' in Họ tên must FAIL
+        assert "Nguyen Van An" in real_team
         (root / "TEAM.md").write_text(real_team.replace("Nguyen Van An", "..."), encoding="utf-8")
         assert any("TEAM.md" in p for p in check_submission(out, "team", root=root))
         (root / "TEAM.md").write_text(real_team, encoding="utf-8")
