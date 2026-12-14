@@ -1,25 +1,25 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 · G03T026 (nhánh B)
 
-> Nguồn cột "Đã xem / Đúng / Sai": `ket-qua/audit_log.csv` (19 lượt do người xem trên CVAT 2.85, P3 ghi). Agent chỉ đếm, không tự kết luận nhìn ảnh. Một cờ tính "đã xem" khi có ít nhất một lượt nhìn đúng track/camera trong đoạn cờ. Hai cột `checked/correct` trong `flags_01..04.csv` do P2 điền theo cùng nhật ký này (hai cờ `implied_speed` t4, t6 tính riêng).
+> Nguồn cột "Đã xem / Đúng / Sai": `ket-qua/audit_log.csv` (19 lượt do người xem trên CVAT 2.85, P3 ghi). Agent chỉ đếm, không tự kết luận nhìn ảnh. Một cờ tính "đã xem" khi có ít nhất một lượt nhìn đúng track/camera trong đoạn cờ. Hai cột `checked/correct` trong `flags_01..04.csv` do P2 điền theo cùng nhật ký này, hiện **chưa điền**; bảng dưới đếm trực tiếp từ nhật ký (hai cờ `implied_speed` t4, t6 tính riêng).
 
 Ngưỡng: `ket-qua/thresholds.yaml` (P1 duyệt 2026-12-14). Lệnh:
 `python scripts/fusion_checks_l2.py --seq data/sequence_0N --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_0N.csv`
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | 01 | 1 | 1 | 1 | 0 | 1.00 | cam03 f8–19, 1.10°; P1 f17: xe đỗ t2 và xe chạy t9 cùng lệch trái |
-| moving_only | 03 | 1 | 1 | 1 | 0 | 1.00 | cam05 f0–9, chạy−đỗ 9.7 px; P3: lỗi thật kéo dài f0–19 (cờ thiếu đoạn f10–19) |
-| size_plausible | 04 | 1 | 1 | 1 | 0 | 1.00 | t5 l=9.50 m; cụm điểm LiDAR 4.77 m |
-| size_drift | 01 | 1 | 1 | 1 | 0 | 1.00 | t3 f10–19, +25%; P1 f15 khung dài hơn xe, f9 khớp |
-| size_drift (yaw_flip) | 03 | 1 | 1 | 1 | 0 | 1.00 | t2 f6–9, lật 180°; P3 f7 mũi box ngược, f5 bình thường |
-| implied_speed | 03 | 2 | 2 | 2 | 0 | 1.00 | t4, t6 f11–12, 84 m/s; P3 f12: t4 và t6 đổi ID cho nhau |
-| no_support | 04 | 1 | 1 | 1 | 0 | 1.00 | t90 f4–11, 0 điểm; P4 f4 cam01 và f8 cam05: box trên đường trống |
+| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | cam03 f8–19, 1.10°; P1 f17: xe đỗ t2 và xe chạy t9 cùng lệch trái |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | cam05 f0–9, chạy−đỗ 9.7 px; P3: lỗi thật kéo dài f0–19 (cờ thiếu đoạn f10–19) |
+| size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 | t5 l=9.50 m; cụm điểm LiDAR 4.77 m |
+| size_drift | 01 | 1 | 1 | 1 | 0 | 1/1 | t3 f10–19, +25%; P1 f15 khung dài hơn xe, f9 khớp |
+| size_drift (yaw_flip) | 03 | 1 | 1 | 1 | 0 | 1/1 | t2 f6–9, lật 180°; P3 f7 mũi box ngược, f5 bình thường |
+| implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | t4, t6 f11–12, 84 m/s; P3 f12: t4 và t6 đổi ID cho nhau |
+| no_support | 04 | 1 | 1 | 1 | 0 | 1/1 | t90 f4–11, 0 điểm; P4 f4 cam01 và f8 cam05: box trên đường trống |
 | point_drop (nhánh B) | 01–04 | 0 | — | — | — | 0 cờ | tỉ lệ điểm/trung vị track thấp nhất 0.663 > 0.5 |
 | ground_gap (nhánh B) | 01–04 | 0 | — | — | — | 0 cờ | \|đáy − mặt đất\| max 0.107 m < 0.3 |
 
-Tổng 8 cờ: seq01 2 · seq02 0 · seq03 4 · seq04 2. **Đã xem 8/8, đúng 8, sai 0 → precision 1.00 trên seq01–04** (theo cờ).
+Tổng 8 cờ: seq01 2 · seq02 0 · seq03 4 · seq04 2. **Đã xem 8/8, đúng 8, sai 0 → precision 8/8 trên seq01–04** (đúng/đã xem, theo cờ).
 
-Bỏ sót: luật `moving_only` chỉ báo cam05 seq03 f0–9, nhưng lỗi sync kéo dài f0–19, tức cờ phủ 10/20 frame của sự kiện này. Recall cho toàn bộ seq01–04 không có mẫu số, vì nhóm không kiểm kê độc lập mọi lỗi (chỉ mở ảnh nơi số đo gợi ý). Từ f10 các xe chạy t7, t9 đi xa nên độ lệch pixel nhỏ (4–7 px), trung vị xe chạy bị kéo xuống dưới ngưỡng dù t8 vẫn lệch 48–118 px (f10–15). Không chỉnh ngưỡng sau khi thấy điều này (sắp khóa `lock-d27`); ghi lại làm giới hạn của luật: lấy trung vị nên dễ bỏ sót khi chỉ một xe chạy ở gần.
+Bỏ sót: luật `moving_only` chỉ báo cam05 seq03 f0–9, nhưng lỗi sync kéo dài f0–19, tức cờ phủ 10/20 frame của sự kiện này. Recall cho toàn bộ seq01–04 không có mẫu số, vì nhóm không kiểm kê độc lập mọi lỗi (chỉ mở ảnh nơi số đo gợi ý). Từ f10 các xe chạy t7, t9 đi xa nên độ lệch pixel nhỏ (4–7 px), trung vị xe chạy bị kéo xuống dưới ngưỡng dù t8 vẫn lệch 48–118 px (f10–15). Không chỉnh ngưỡng sau khi thấy điều này (ngưỡng đã khóa bằng tag `lock-d27`); ghi lại làm giới hạn của luật: lấy trung vị nên dễ bỏ sót khi chỉ một xe chạy ở gần.
 
 Quỹ mở ảnh: dùng 19/30 (seq01 7 · seq03 9 · seq04 3 · seq02 0). Một lượt seq01 (f5 cam03 t4) được ghi "không hợp lệ" vì task CVAT 70 tạo trên bản 2.83 nên thiếu calibration; vẫn tính vào quỹ. Mỗi sequence ≤ 10, mỗi track ≤ 3. Còn 11 lượt; sequence_05 dùng tối đa 10. Kế hoạch gốc (20 dòng, `ket-qua/mo_anh_de_xuat.csv`) đổi lượt 2–3 sang t2/t9 vì t4/t7 bị xe khác che ở cam03.
 

@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,"chỉ sửa track t3 f10–19, chiều dài tăng 25% (ảnh f15 dài hơn khối xe 10–15%, f9 khớp); calib cam01 không lỗi (đối chứng t1 f9 khớp)"
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Rework cam03 từ frame 8: kiểm và chỉnh lại calibration, chạy lại calib_step. Số đo 1.10 deg f8-19; xe đỗ 1.4->18.7 px, xe chạy 2.9->20.5 px. P1 quan sát: f5 t2 khớp; f17 t2 (đỗ) và t9 (chạy) cùng lệch trái"
+sequence_01,cam05,,khong,0,0,,Release,"Release theo quyết định P1 và số đo (góc max 0.21 deg, chạy-đỗ max 2.4 px); không có cờ nào đếm tại cam05"
+sequence_02,cam01,,chua_kiem,0,0,chua_kiem,Hold,"Chưa mở ảnh (nhóm dành quỹ cho sequence_05); 0 cờ, góc max 0.18 deg, chạy-đỗ max 2.3 px trong ngưỡng. Chờ P1 chốt Release theo số đo hoặc mở ảnh kiểm"
+sequence_02,cam03,,chua_kiem,0,0,chua_kiem,Hold,"Chưa mở ảnh (nhóm dành quỹ cho sequence_05); 0 cờ, góc max 0.21 deg, chạy-đỗ max 4.5 px trong ngưỡng. Chờ P1 chốt Release theo số đo hoặc mở ảnh kiểm"
+sequence_02,cam05,,chua_kiem,0,0,chua_kiem,Hold,"Chưa mở ảnh (nhóm dành quỹ cho sequence_05); 0 cờ, góc max 0.24 deg, chạy-đỗ max 4.3 px trong ngưỡng. Chờ P1 chốt Release theo số đo hoặc mở ảnh kiểm"
+sequence_03,cam01,,khong,3,0,LBL,Rework,"chỉ sửa track t2 f6–9 (yaw lật 180°) và ID t4/t6 quanh f11–12 (đổi chéo), rồi chạy lại yaw_flip và implied_speed; calib/sync cam01 không lỗi (chạy-đỗ max 1.5 px). P4 áp dụng theo audit_log, chờ P1 xác nhận"
+sequence_03,cam03,,chua_kiem,0,0,chua_kiem,Hold,"Chưa mở ảnh, không có cờ; góc max 0.15 deg, chạy-đỗ max 2.2 px trong ngưỡng. Chờ P1 chốt Release theo số đo hoặc mở ảnh kiểm"
+sequence_03,cam05,,co,1,0,SNS,Rework,"Kiểm và đồng bộ lại timestamp cam05 f0–19 (cờ chỉ báo f0–9, mắt người thấy còn tới f19), chạy lại moving_only; không sửa cuboid 3D vì lỗi này (cam01/cam03 lệch 0–4 px). P4 áp dụng theo audit_log, chờ P1 xác nhận"
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Sửa t5 (l 9.50 -> khoảng 4.8 m) và xóa t90 f4-11 (đề xuất, không sửa annotation trong Lab). Calib/sync cam01 không lỗi"
+sequence_04,cam03,,khong,0,0,,Release,"Release theo số đo, không mở ảnh vì không có cờ nào ở cam03."
+sequence_04,cam05,,khong,0,0,LBL,Rework,chỉ sửa t5 (l 9.50 → khoảng 4.8 m) và xóa t90 f4–11; calib/sync cam05 không lỗi
+sequence_05,cam01,,chua_kiem,,,chua_kiem,Hold,"Đã có tag lock-d27; chờ dữ liệu hold-out, chạy đúng một lần rồi kiểm cờ"
+sequence_05,cam03,,chua_kiem,,,chua_kiem,Hold,"Đã có tag lock-d27; chờ dữ liệu hold-out, chạy đúng một lần rồi kiểm cờ"
+sequence_05,cam05,,chua_kiem,,,chua_kiem,Hold,"Đã có tag lock-d27; chờ dữ liệu hold-out, chạy đúng một lần rồi kiểm cờ"
