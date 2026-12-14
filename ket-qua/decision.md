@@ -34,6 +34,18 @@
 
 calib_step 1/1 · moving_only 1/1 · size_plausible 1/1 · size_drift 1/1 · yaw_flip 1/1 · implied_speed 2/2 · no_support 1/1 · tổng **8/8**. point_drop, ground_gap: 0 cờ. Đây là đúng/đã xem trên cờ, không phải tỉ lệ lỗi bắt được.
 
+## Nguồn bằng chứng theo sequence
+
+| Sequence | Số đo | Cờ | Quan sát ảnh (`audit_log.csv`) | P4 tự kiểm lại |
+| --- | --- | --- | --- | --- |
+| 01 | `xe_do_xe_chay.csv`, `track_health_01.csv` | `flags_01.csv` | 7 lượt, P1 (1 lượt không hợp lệ, vẫn tính) | khớp CSV; không có dữ liệu gốc |
+| 02 | `xe_do_xe_chay.csv`, `check_report.md` | `flags_02.csv` (0 cờ) | 3 lượt đối chứng, P2 | khớp CSV; không có dữ liệu gốc |
+| 03 | `xe_do_xe_chay.csv`, `track_health_03.csv` | `flags_03.csv` | 9 lượt, P3 | khớp CSV; không có dữ liệu gốc |
+| 04 | `xe_do_xe_chay.csv`, `track_health_04.csv`, LiDAR | `flags_04.csv` | 3 lượt, P4 | tái lập từ dữ liệu gốc |
+| 05 | bảng hold-out trong `check_report.md` | `flags_holdout.csv` | 8 lượt, P1 | chỉ đối chiếu văn bản; không có dữ liệu gốc |
+
+Cách tính: góc = độ lệch hiệu chuẩn lớn nhất theo frame (ngưỡng 0.5°); px = khoảng cách tâm cuboid chiếu ↔ detection 2D, đỗ/chạy chia theo 3.0 m/s; chạy−đỗ ngưỡng 5.5 px. Ngưỡng ở `thresholds.yaml`. Quỹ mở ảnh: 30/30 dòng nhật ký, còn 0 (22 ảnh khác nhau; nhóm tính theo dòng), nhiều nhất 3 lượt/track và 9 lượt/sequence.
+
 ## Cách đọc
 
 - **Release:** đủ điều kiện sử dụng (số đo trong ngưỡng, lượt mở ảnh không thấy lỗi). "Theo số đo" nghĩa là chưa ai xem ảnh.
