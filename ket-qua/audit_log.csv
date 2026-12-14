@@ -18,3 +18,14 @@ sequence_01,15,3,cam01,P1,size_drift trong doan co f10-19 (task 71),khung dai ho
 sequence_04,0,5,cam01,P4,size_plausible: t5 l=9.50 m nghi box dai gap doi than xe,"co xe Car that bi che mot phan; cuboid dai 9.50 m nhung cum diem LiDAR chi dai 4.77 m; 20 frame LiDAR khoang trong dau 2.31-2.41 m, duoi 2.32-2.42 m -> co dung, nghi loi chieu dai nhan"
 sequence_04,4,90,cam01,P4,no_support: t90 frame dau xuat hien 0 diem LiDAR nghi box ma,"cuboid nam tren mat duong trong, khong thay vat the tuong ung -> co dung"
 sequence_04,8,90,cam05,P4,no_support: t90 giua doan 4-11 o camera thu hai kiem chung,"khong thay vat the; LiDAR 0 diem trong 8 frame lien tiep -> nghi nhan ma, cung mot co voi dong f4 cam01"
+sequence_02,1,7,cam03,P2,"seq_sach: kiem seq02 sach xem nguong co qua long khong; xe chay t7 13 m/s residual 8.1 px cao nhat seq02","box khop hinh khoi, khong thay lech"
+sequence_02,1,2,cam03,P2,"seq_sach: kiem seq02 sach xem nguong co qua long khong; xe do t2 cung anh voi t7","box khop hinh khoi, khong thay lech"
+sequence_02,1,1,cam05,P2,"seq_sach: kiem seq02 sach xem nguong co qua long khong; xe do t1 goc lech 0.24 do cao nhat cam05","box khop hinh khoi, khong thay lech"
+sequence_05,11,2,cam01,P1,calib_step doi chung truoc frame 12 (task 72),khung khop than xe do
+sequence_05,15,2,cam01,P1,calib_step xe do sau frame 12 (task 72),mau xe lo ra mep phai -> khung lech trai -> xac nhan lech calib
+sequence_05,15,7,cam01,P1,calib_step xe chay cung anh (task 72),mau xe lo ra mep phai -> khung lech trai cung huong xe do t2 -> calib khong phai sync
+sequence_05,14,3,cam05,P1,implied_speed doi chung truoc buoc nhay (task 72),khung t3 om xe do
+sequence_05,15,3,cam03,P1,implied_speed t3 sau buoc nhay 95 m/s (task 72),khung t3 om mot xe P1 nhin la xe do; o cam03 t3 khong co khung truoc f15 nen khong so truoc/sau duoc -> chua ket luan tu luot nay
+sequence_05,15,8,cam05,P1,implied_speed t8 sau buoc nhay 91 m/s (task 72),khung t8 nam dung cho xe do ma t3 om o f14 -> doi ID t3/t8
+sequence_05,14,3,cam03,P1,implied_speed t3 tim khung o cam03 truoc buoc nhay (task 72),khong co khung t3 o cam03 f14 (xe do t3 nam ngoai anh cam03)
+sequence_05,14,8,cam03,P1,implied_speed so cung camera: t8 f14 vs t3 f15 (task 72),khung t8 o f14 va khung t3 o f15 om dung cung mot chiec xe -> doi ID t3/t8 -> co t3 dung
