@@ -11,6 +11,6 @@ sequence_03,cam05,,co,1,0,SNS,Rework,"Kiểm và đồng bộ lại timestamp ca
 sequence_04,cam01,,khong,2,0,LBL,Rework,"Sửa t5 (l 9.50 -> khoảng 4.8 m) và xóa t90 f4-11 (đề xuất, không sửa annotation trong Lab). Calib/sync cam01 không lỗi"
 sequence_04,cam03,,khong,0,0,,Release,"Release theo số đo, không mở ảnh vì không có cờ nào ở cam03."
 sequence_04,cam05,,khong,0,0,LBL,Rework,chỉ sửa t5 (l 9.50 → khoảng 4.8 m) và xóa t90 f4–11; calib/sync cam05 không lỗi
-sequence_05,cam01,,chua_kiem,,,chua_kiem,Hold,"Đã có tag lock-d27; chờ dữ liệu hold-out, chạy đúng một lần rồi kiểm cờ"
-sequence_05,cam03,,chua_kiem,,,chua_kiem,Hold,"Đã có tag lock-d27; chờ dữ liệu hold-out, chạy đúng một lần rồi kiểm cờ"
-sequence_05,cam05,,chua_kiem,,,chua_kiem,Hold,"Đã có tag lock-d27; chờ dữ liệu hold-out, chạy đúng một lần rồi kiểm cờ"
+sequence_05,cam01,12,khong,,,SNS,Rework,"Hai việc tách riêng: (1) SNS, sửa calibration cam01 từ f12 rồi chạy lại calib_step (xe đỗ và xe chạy lệch cùng hướng); (2) LBL, sửa annotation: gán lại ID t3/t8 tại f15. Theo quyết định P1; flags_holdout và audit_log seq05 chưa có trong repo"
+sequence_05,cam03,,khong,,,,Release,"Release phần camera cam03 (calib/sync) theo quyết định P1; không bao gồm nhãn t3/t8 từ f15, phải gán lại ID trước khi dùng. Số đo hold-out chưa có trong repo"
+sequence_05,cam05,,khong,,,,Release,"Release phần camera cam05 (calib/sync) theo quyết định P1; không bao gồm nhãn t3/t8 từ f15, phải gán lại ID trước khi dùng. Số đo hold-out chưa có trong repo"

@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27 · G03T026
 
-> Trạng thái 14/12: cập nhật theo `audit_log.csv` (19 lượt) và `check_report.md` (8/8 cờ đúng). Cột `checked/correct` trong `flags_0N.csv` chưa điền; `sequence_05` chưa chạy. Quyết định seq01 và seq04 do P1 chốt. Hai quyết định Rework của seq03 (cam01, cam05) do P4 áp dụng điều kiện ghi sẵn khi quan sát của P3 đã có, **chờ P1 xác nhận**. `qc6.csv`: 2 Release, 6 Rework, 7 Hold.
+> Trạng thái 14/12: `flags_01/03/04.csv` đã có `checked/correct` (commit `2e134a1`): 8/8 cờ đúng. Kết quả `sequence_05` là quyết định của P1; `flags_holdout.csv`, nhật ký và số đo của seq05 **chưa có trong repo**. Quyết định seq01, seq04, seq05 do P1 chốt. Hai quyết định Rework của seq03 (cam01, cam05) do P4 áp dụng điều kiện ghi sẵn, **chờ P1 xác nhận**. `qc6.csv`: 4 Release, 7 Rework, 4 Hold.
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,21 @@
 | 04 | track 5, f0–19 | Rework (LBL) | cuboid dài 9.50 m, cụm điểm LiDAR 4.77 m | Đề xuất sửa l 9.50 → khoảng 4.8 m, chạy lại size_plausible |
 | 04 | track 90, f4–11 | Rework (LBL) | 0 điểm trong cuboid ở 8/8 frame; ảnh cam01 f4 và cam05 f8 không có xe | Đề xuất xoá cuboid t90 f4–11, chạy lại no_support |
 | 04 | cam03 | Release (theo số đo) | xe đỗ 1.8 px, xe chạy 2.9 px, chênh 1.1 px (ngưỡng 5.5); góc max 0.18° (ngưỡng 0.5°) | Không mở ảnh vì không có cờ nào ở cam03 |
-| 05 | cam01, cam03, cam05 | Hold | chưa kiểm | Đã có tag `lock-d27`; còn chờ dữ liệu hold-out, chạy đúng một lần |
+| 05 | cam01 từ frame 12 | Rework (SNS): **sửa calibration** | P1: lệch từ f12, xe đỗ và xe chạy lệch cùng hướng; độ lệch px/độ chưa có trong repo | Kiểm và chỉnh lại calibration cam01 từ f12, chạy lại calib_step. Không sửa cuboid vì lỗi này |
+| 05 | track 3 và track 8, tại f15 | Rework (LBL): **sửa annotation** | P1: hai track đổi ID tại f15; số đo bước nhảy chưa có trong repo | Gán lại ID t3/t8, kiểm các frame sau f15, chạy lại implied_speed |
+| 05 | cam03 | Release | quyết định P1; 0 số đo trong repo | Chỉ cho calib/sync của cam03; nhãn t3/t8 từ f15 vẫn phải sửa |
+| 05 | cam05 | Release | quyết định P1; 0 số đo trong repo | Chỉ cho calib/sync của cam05; nhãn t3/t8 từ f15 vẫn phải sửa |
+
+## Hold-out `sequence_05`
+
+- **Ngưỡng:** khóa tại tag `lock-d27`; `thresholds.yaml` không đổi sau tag. Luật và script cũng không đổi sau tag.
+- **Kết quả:** theo P1 như bốn dòng seq05 ở trên. Lỗi chính của cam01 là SNS; lỗi ID t3/t8 (LBL) là lỗi riêng, không được bỏ qua.
+- **Precision hold-out:** — (chưa tính được: chưa có `flags_holdout.csv` và lượt seq05 trong `audit_log.csv`). Không gộp với seq01–04.
+- **Hạn chế:** repo chưa có số đo, cờ hay nhật ký của seq05 nên chưa kiểm lại được; chưa biết t3/t8 chiếu vào camera nào; chưa xác nhận hold-out chỉ chạy một lần.
+
+## Precision seq01–04 (từ `checked/correct`, khớp `audit_log.csv`)
+
+calib_step 1/1 · moving_only 1/1 · size_plausible 1/1 · size_drift 1/1 · yaw_flip 1/1 · implied_speed 2/2 · no_support 1/1 · tổng **8/8**. point_drop, ground_gap: 0 cờ. Đây là đúng/đã xem trên cờ, không phải tỉ lệ lỗi bắt được.
 
 ## Cách đọc
 
