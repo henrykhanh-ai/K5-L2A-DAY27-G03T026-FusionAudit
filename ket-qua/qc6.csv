@@ -11,6 +11,6 @@ sequence_03,cam05,,co,1,0,SNS,Rework,"Kiểm và đồng bộ lại timestamp ca
 sequence_04,cam01,,khong,2,0,LBL,Rework,"Sửa t5 (l 9.50 -> khoảng 4.8 m) và xóa t90 f4-11 (đề xuất, không sửa annotation trong Lab). Calib/sync cam01 không lỗi"
 sequence_04,cam03,,khong,0,0,,Release,"Release theo số đo, không mở ảnh vì không có cờ nào ở cam03."
 sequence_04,cam05,,khong,0,0,LBL,Rework,chỉ sửa t5 (l 9.50 → khoảng 4.8 m) và xóa t90 f4–11; calib/sync cam05 không lỗi
-sequence_05,cam01,12,khong,,,SNS,Rework,"(1) SNS: sửa calibration cam01 từ f12, chạy lại calib_step (góc max 0.83 deg; xe đỗ 2.3->13.4 px, xe chạy 2.1->12.4 px, cùng dời). (2) LBL: gán lại ID t3/t8 tại f15 (sửa annotation). Cờ seq05 chờ P2 điền checked/correct"
-sequence_05,cam03,,khong,,,,Release,"Release calib/sync theo số đo (xe đỗ 2.3, xe chạy 2.6 px; chạy-đỗ max 1.6 px; góc max 0.24 deg). Không gồm nhãn: t3/t8 đổi ID tại f15 vẫn Rework cấp track"
-sequence_05,cam05,,khong,,,,Release,"Release calib/sync theo số đo (xe đỗ 2.2, xe chạy 2.1 px; chạy-đỗ max 1.9 px; góc max 0.24 deg). Không gồm nhãn: t3/t8 đổi ID tại f15 vẫn Rework cấp track"
+sequence_05,cam01,12,khong,1,0,SNS,Rework,"(1) SNS: sửa calibration cam01 từ f12, chạy lại calib_step (góc max 0.83 deg; xe đỗ 2.3->13.4 px, xe chạy 2.1->12.4 px, cùng dời). (2) LBL: gán lại ID t3/t8 tại f15 (sửa annotation)"
+sequence_05,cam03,,khong,0,0,,Release,"Release calib/sync theo số đo (xe đỗ 2.3, xe chạy 2.6 px; chạy-đỗ max 1.6 px; góc max 0.24 deg). Không gồm nhãn: t3/t8 đổi ID tại f15 vẫn Rework cấp track"
+sequence_05,cam05,,khong,2,0,,Release,"Release calib/sync theo số đo (xe đỗ 2.2, xe chạy 2.1 px; chạy-đỗ max 1.9 px; góc max 0.24 deg). Không gồm nhãn: t3/t8 đổi ID tại f15 vẫn Rework cấp track. Hai cờ t3/t8 đếm tại đây theo lượt mở đầu tiên"

@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27 · G03T026
 
-> Trạng thái 14/12: các quyết định seq01–seq05 đã được P1 chốt. `qc6.csv`: 8 Release, 7 Rework, 0 Hold. Nhật ký đủ 30/30 lượt (`ff5c42e`). Seq01–04: 8/8 cờ đúng theo `checked/correct`. Hold-out seq05: precision **tạm tính 3/3**, chờ P2 điền `checked/correct` trong `flags_holdout.csv`.
+> Trạng thái 14/12: các quyết định seq01–seq05 đã được P1 chốt. `qc6.csv`: 8 Release, 7 Rework, 0 Hold. Nhật ký đủ 30/30 lượt. Seq01–04: 8/8 cờ đúng; hold-out seq05: 3/3 (theo `checked/correct`).
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
 | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@
 - **Quy trình:** P1 chạy `fusion_checks_l2.py` một lần sau tag `lock-d27` (theo `check_report.md`; repo không tự chứng minh được số lần chạy). Ngưỡng, luật và script không đổi sau tag.
 - **Kết quả:** `flags_holdout.csv` có 3 cờ: calib_step cam01 f12–19, implied_speed t3 và t8 f14–15.
 - **Lượt mở ảnh (8, P1, ghi trong `audit_log.csv`):** cam01 f15 xe đỗ t2 và xe chạy t7 cùng lệch trái, f11 khớp; t3/t8: f14 cam03 khung t8 và f15 cam03 khung t3 ôm cùng một xe; f15 cam05 t8 nằm chỗ xe đỗ t3 ôm ở f14.
-- **Precision hold-out:** **tạm tính 3/3** (calib_step 1/1, implied_speed 2/2), khớp nhật ký. Chưa chính thức vì `checked/correct` trong `flags_holdout.csv` còn trống. Không gộp với seq01–04.
+- **Precision hold-out:** **3/3** theo `checked/correct` của P2, khớp nhật ký. Không gộp với seq01–04.
 - **Phạm vi nhìn thấy t3/t8:** t3 ở cam01, cam05 suốt sequence và cam03 từ f15; t8 ở cam01, cam05 và cam03 đến f14.
 - **Nguồn số đo:** bảng seq05 trong `check_report.md` (`park_vs_move.py`, ngưỡng tại tag; px là trung vị). Máy P4 không có dữ liệu seq05 nên P4 **chưa tái lập** các số này.
 - **Hạn chế:** quỹ đã hết nên không mở thêm được ảnh; cam03, cam05 chưa được xem ảnh cho calib/sync; precision trên 3 cờ không cho biết lỗi nào bị bỏ sót.
