@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 · G03T026 (nhánh B)
 
-> Nguồn cột "Đã xem / Đúng / Sai": `ket-qua/audit_log.csv` (19 lượt do người xem trên CVAT 2.85, P3 ghi). Agent chỉ đếm, không tự kết luận nhìn ảnh. Một cờ tính "đã xem" khi có ít nhất một lượt nhìn đúng track/camera trong đoạn cờ. Hai cột `checked/correct` trong `flags_01..04.csv` do P2 điền theo cùng nhật ký này, đã điền ở commit `2e134a1` (8 cờ `yes`/`yes`); số trong bảng khớp cả nhật ký lẫn các tệp cờ (hai cờ `implied_speed` t4, t6 tính riêng).
+> Nguồn cột "Đã xem / Đúng / Sai": `ket-qua/audit_log.csv` (30/30 lượt tính vào quỹ, P3 ghi, commit `ff5c42e`; 29 lượt xem trên CVAT 2.85 và 1 lượt seq01 ở task 70 bản 2.83 ghi "không hợp lệ", không dùng làm bằng chứng). Agent chỉ đếm, không tự kết luận nhìn ảnh. Một cờ tính "đã xem" khi có ít nhất một lượt nhìn đúng track/camera trong đoạn cờ. Hai cột `checked/correct` trong `flags_01..04.csv` do P2 điền theo cùng nhật ký này, đã điền ở commit `2e134a1` (8 cờ `yes`/`yes`); số trong bảng khớp cả nhật ký lẫn các tệp cờ (hai cờ `implied_speed` t4, t6 tính riêng).
 
 Ngưỡng: `ket-qua/thresholds.yaml` (P1 duyệt 2026-12-14). Lệnh:
 `python scripts/fusion_checks_l2.py --seq data/sequence_0N --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_0N.csv`
@@ -64,7 +64,7 @@ Lệnh (chạy đúng một lần, ngưỡng tại tag `lock-d27`, commit b521d9
 | implied_speed | t3 f14–15, 95 m/s | 1 | 1 | 0 | f14 cam05 t3 ôm xe đỗ; f14 cam03 không có khung t3 (xe đỗ nằm ngoài ảnh cam03); f15 cam03 t3 ôm đúng chiếc xe mà t8 ôm ở f14 cam03 → đổi ID |
 | implied_speed | t8 f14–15, 91 m/s | 1 | 1 | 0 | f15 cam05 t8 nằm đúng chỗ xe đỗ t3 ôm ở f14 |
 
-Precision hold-out **tạm tính 3/3** theo báo cáo của P1; chỉ thành kết quả nghiệm thu khi P3 ghi đủ 8 lượt seq05 vào `audit_log.csv` và P2 điền `checked/correct` trong `flags_holdout.csv`. Số đo xe đỗ / xe chạy cam01 (`park_vs_move.py`, chỉ đọc số, không chạy lại bộ kiểm cờ): trước f12 đỗ 2.3 px, chạy 2.1 px; trong f12–19 đỗ 13.4 px, chạy 12.4 px → cùng dời, là calibration, không phải sync. cam03 và cam05 không có dấu hiệu (chạy − đỗ 0.3 và −0.1 px).Vị trí trong nhãn: đến f14 t3 ở (18.9, −6.0) và t8 ở (14.3, 1.8); từ f15 hai ID đổi chỗ → đổi ID, lỗi nhãn.
+Precision hold-out **3/3** (đúng/đã xem): khớp 8 lượt seq05 trong `audit_log.csv` (P3, `ff5c42e`) và `checked/correct` = `yes`/`yes` cho cả 3 cờ trong `flags_holdout.csv` (P2, `f80bc1d`). Không gộp với 8/8 của seq01–04. Số đo xe đỗ / xe chạy cam01 (`park_vs_move.py`, chỉ đọc số, không chạy lại bộ kiểm cờ): trước f12 đỗ 2.3 px, chạy 2.1 px; trong f12–19 đỗ 13.4 px, chạy 12.4 px → cùng dời, là calibration, không phải sync. cam03 và cam05 không có dấu hiệu (chạy − đỗ 0.3 và −0.1 px). Vị trí trong nhãn: đến f14 t3 ở (18.9, −6.0) và t8 ở (14.3, 1.8); từ f15 hai ID đổi chỗ → đổi ID, lỗi nhãn.
 
 Số đo calib/sync từng camera seq05 (cùng `park_vs_move.py`, ngưỡng tại tag; px là trung vị trên cả 20 frame; góc 0.83° là frame cao nhất, còn giá trị cờ 0.75° là của đoạn f12–19):
 
@@ -76,4 +76,4 @@ Số đo calib/sync từng camera seq05 (cùng `park_vs_move.py`, ngưỡng tạ
 
 t3 (xe đỗ, 0.66 m/s) thấy ở cam01, cam05 suốt sequence và ở cam03 từ f15; t8 (xe chạy, 6.18 m/s) thấy ở cam01, cam05 và ở cam03 đến f14. Vì vậy bước nhảy t3/t8 tại f15 hiện ở cả ba camera; ở cam03 nó là chỗ khung "chuyển" từ t8 sang t3.
 
-Quỹ: seq05 dùng 8 lượt; tổng nhóm 30/30 (hết quỹ). Lưu ý đối soát: cột "Đã xem/Đúng" của hold-out và 3 lượt seq02 hiện theo báo cáo của P1/P2; `audit_log.csv` mới có 19 lượt, chờ P3 ghi thêm 11 dòng (seq02 3, seq05 8). Khi P3 ghi xong sẽ đối chiếu lại rồi mới chốt.
+Quỹ: seq05 dùng 8 lượt; tổng nhóm 30/30 (hết quỹ). Đối soát: `audit_log.csv` có đủ 30 dòng (seq01 7 · seq02 3 · seq03 9 · seq04 3 · seq05 8), mỗi sequence ≤ 10, mỗi track ≤ 3; 8 dòng seq05 khớp nguyên văn bàn giao của P1. Trong `qc6.csv`, hai cờ t3/t8 đếm một lần tại cam05, camera mở ảnh đầu tiên cho hai track này (f14 t3, f15 t8); cam05 vẫn Release phần calib/sync, còn nhãn t3/t8 Rework cấp track.
