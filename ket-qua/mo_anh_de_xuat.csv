@@ -1,7 +1,7 @@
 stt,seq,frame,cam,track_id,rule,loai,may_cvat,can_nhin,neu_co_loi_se_thay
-1,sequence_01,5,cam03,4,calib_step,doi_chung,P1,xe đỗ t4 trước frame lệch 8,box khớp thân xe (đối chứng)
-2,sequence_01,10,cam03,4,calib_step,co,P1,xe đỗ t4 sau frame 8,box dời ~19 px (1.1°) so thân xe
-3,sequence_01,10,cam03,7,calib_step,co,P1,xe chạy t7 (13 m/s) cùng ảnh,"box dời ~như xe đỗ → calib, không phải sync"
+1,sequence_01,5,cam03,4,calib_step,doi_chung,P1,xe đỗ t4 trước frame lệch 8 (t4 bị t2 che ~90%; đối chứng dùng t2 cùng ảnh),box khớp thân xe (đối chứng)
+2,sequence_01,17,cam03,2,calib_step,co,P1,xe đỗ t2 sau frame 8 (f17: không xe nào che t2),box trượt ngang ~18 px so với khối xe t2 ở f5
+3,sequence_01,17,cam03,9,calib_step,co,P1,"xe chạy t9 (6.8 m/s) cùng ảnh f17 với t2, không bị che","box trượt ngang ~như xe đỗ t2 → calib, không phải sync"
 4,sequence_01,9,cam01,3,size_drift,doi_chung,P1,t3 trước đoạn cờ 10–19,box vừa thân xe (đối chứng)
 5,sequence_01,15,cam01,3,size_drift,co,P1,t3 trong đoạn cờ,box dài hơn thân xe ~25%
 6,sequence_02,1,cam03,7,seq_sach,kiem_seq_sach,P2,"xe chạy t7 (13 m/s), residual 8.1 px cao nhất seq02 ở f1 cam03",box khớp → ngưỡng không lỏng

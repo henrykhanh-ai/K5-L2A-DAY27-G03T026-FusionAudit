@@ -26,9 +26,9 @@ Phân máy CVAT: P1 `sequence_01` + `sequence_05` (hold-out) · P2 `sequence_02`
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 2 (cam03) — điểm LiDAR, cuboid và khối xe trên ảnh trùng khớp (P1 xem trên CVAT, task 71).
+- Xe chạy track: 9 (cam03) — ba nhân chứng cũng khớp.
+- Nhân chứng đang bất đồng (nếu có): không có ở frame 0.
 
 ## Cá nhân
 
