@@ -19,7 +19,7 @@ Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27
 
 - `calib_step` cam01 f12–19, 0.75°: xe đỗ 2.3→13.4 px, xe chạy 2.1→12.4 px cùng dời → **calibration**. P1 mở ảnh: xe đỗ t2 và xe chạy t7 cùng lệch trái.
 - `implied_speed` t3 (95 m/s) và t8 (91 m/s), f14–15: t3 và t8 đổi ID cho nhau tại f15 → **lỗi nhãn (LBL)**.
-- Precision hold-out **3/3** theo nhật ký P1 (8 lượt). Chưa tính recall vì nhóm không kiểm kê độc lập mọi lỗi; cam03 và cam05 chưa được xem ảnh cho calib/sync (quỹ đã hết).
+- Precision hold-out **3/3** chính thức (`checked/correct` = `yes/yes` cho cả 3 cờ trong `flags_holdout.csv`, khớp 8 lượt seq05 của P1 trong nhật ký). Chưa tính recall vì nhóm không kiểm kê độc lập mọi lỗi; cam03 và cam05 chưa được xem ảnh cho calib/sync (quỹ đã hết).
 
 ## 4. Quyết định bàn giao và điều kiện
 
