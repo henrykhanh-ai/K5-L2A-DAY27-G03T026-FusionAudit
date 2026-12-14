@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 · G03T026 (nhánh B)
 
-> Nguồn cột "Đã xem / Đúng / Sai": `ket-qua/audit_log.csv` (19 lượt do người xem trên CVAT 2.85, P3 ghi). Agent chỉ đếm, không tự kết luận nhìn ảnh. Một cờ tính "đã xem" khi có ít nhất một lượt nhìn đúng track/camera trong đoạn cờ. Hai cột `checked/correct` trong `flags_01..04.csv` do P2 điền theo cùng nhật ký này, hiện **chưa điền**; bảng dưới đếm trực tiếp từ nhật ký (hai cờ `implied_speed` t4, t6 tính riêng).
+> Nguồn cột "Đã xem / Đúng / Sai": `ket-qua/audit_log.csv` (19 lượt do người xem trên CVAT 2.85, P3 ghi). Agent chỉ đếm, không tự kết luận nhìn ảnh. Một cờ tính "đã xem" khi có ít nhất một lượt nhìn đúng track/camera trong đoạn cờ. Hai cột `checked/correct` trong `flags_01..04.csv` do P2 điền theo cùng nhật ký này, đã điền ở commit `2e134a1` (8 cờ `yes`/`yes`); số trong bảng khớp cả nhật ký lẫn các tệp cờ (hai cờ `implied_speed` t4, t6 tính riêng).
 
 Ngưỡng: `ket-qua/thresholds.yaml` (P1 duyệt 2026-12-14). Lệnh:
 `python scripts/fusion_checks_l2.py --seq data/sequence_0N --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_0N.csv`
